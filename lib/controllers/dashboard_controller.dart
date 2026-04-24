@@ -98,45 +98,6 @@ class DashboardController extends GetxController {
         }
       }
 
-      // FIXED: Bootstrap samples ONLY if NO prefs key exists (avoid overwrite empty)
-      final bootstrapCategories = [
-        'Matematika',
-        'IPAS',
-        'PKN',
-        'Bahasa Indonesia',
-        'PJOK',
-        'Seni',
-        'Agama',
-        'Bahasa Inggris',
-        'Bahasa Daerah',
-      ];
-      final names = ['Siswa A', 'Siswa B', 'Siswa C'];
-      final scores = [85, 78, 92];
-      for (String cat in bootstrapCategories) {
-        final catKey = _getCategoryKey(cat);
-        if (!_prefs!.containsKey(catKey)) {
-          final samples = <SiswaModel>[];
-          for (int i = 0; i < 3; i++) {
-            samples.add(
-              SiswaModel(
-                nama: '${names[i]} ($cat)',
-                nilai: scores[i],
-                category: cat,
-                imagePath: 'sample_${cat}_$i.jpg',
-                questionCorrect: List.generate(15, (j) => (j % 3 != 0)),
-                numQuestions: 15,
-              ),
-            );
-          }
-          siswaByCategory[cat] = samples;
-          allSiswa.addAll(samples);
-          await _saveCategory(cat, samples);
-          print(
-            '📦 Bootstrapped ${samples.length} samples for $cat (new category)',
-          );
-        }
-      }
-
       updateCategoryData();
       updateDashboardStats();
       updateExamFilter('semua');

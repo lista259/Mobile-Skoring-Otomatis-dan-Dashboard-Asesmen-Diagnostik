@@ -278,7 +278,7 @@ class DashboardMatematika extends StatelessWidget {
                         PieChartSectionData(
                           value: remedial.toDouble(),
                           color: Colors.red.shade400,
-                          title: "Remedial\\n$remedial",
+                          title: "Remedial\n$remedial",
                           radius: 60,
                           titleStyle: TextStyle(
                             fontSize: 14,
@@ -289,7 +289,7 @@ class DashboardMatematika extends StatelessWidget {
                         PieChartSectionData(
                           value: sedang.toDouble(),
                           color: Colors.orange.shade400,
-                          title: "Sedang\\n$sedang",
+                          title: "Sedang\n$sedang",
                           radius: 60,
                           titleStyle: TextStyle(
                             fontSize: 14,
@@ -300,7 +300,7 @@ class DashboardMatematika extends StatelessWidget {
                         PieChartSectionData(
                           value: unggul.toDouble(),
                           color: Colors.green.shade400,
-                          title: "Unggul\\n$unggul",
+                          title: "Unggul\n$unggul",
                           radius: 60,
                           titleStyle: TextStyle(
                             fontSize: 14,
