@@ -102,7 +102,7 @@ class _ItemsTabState extends State<ItemsTab> {
   List<Map<String, dynamic>> get teacherKeys =>
       TeacherService.keys.map((k) => k.toJson()).toList();
 
- List<Map<String, dynamic>> get filteredItems {
+  List<Map<String, dynamic>> get filteredItems {
     final result =
         widget.savedItems.where((item) {
           final itemCategory =
@@ -130,7 +130,7 @@ class _ItemsTabState extends State<ItemsTab> {
 
     return result;
   }
-  
+
   void _updateItems(List<Map<String, dynamic>> updatedItems) {
     widget.onItemsChanged(updatedItems);
     // Sync ONLY changed/new to dashboard (full list overwrites)
